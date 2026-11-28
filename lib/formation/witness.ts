@@ -7,6 +7,15 @@ import type { IssuedCertificate } from "@/lib/firebase/formation-progress";
  */
 const WITNESS_DEMO_EMAILS = new Set(["c@gmail.com"]);
 
+/**
+ * Accès libre aux 6 blocs / chapitres (aucun cadenas), progression syncée normalement.
+ * Contrairement au témoin : validations en base, pas de chapitres verrouillés volontairement.
+ */
+const FULLY_UNLOCKED_EMAILS = new Set([
+  "contact@dataprivacy.pro",
+  "audrena.lopes@iaptitudes.fr",
+]);
+
 /** Chapitres visibles mais verrouillés (démo clients) — c@gmail.com uniquement. */
 export const WITNESS_LOCKED_CHAPTER_IDS = [
   "1.2",
@@ -52,6 +61,12 @@ const WITNESS_SPECIMEN_CERTIFICATE: IssuedCertificate = {
 export function isWitnessDemoAccount(email: string | null | undefined): boolean {
   if (!email) return false;
   return WITNESS_DEMO_EMAILS.has(email.trim().toLowerCase());
+}
+
+/** Parcours entièrement débloqué (blocs 1–6 libres), avec sync Firestore normale. */
+export function isFullyUnlockedAccount(email: string | null | undefined): boolean {
+  if (!email) return false;
+  return FULLY_UNLOCKED_EMAILS.has(email.trim().toLowerCase());
 }
 
 /** Chapitre volontairement verrouillé sur le compte témoin (visible, non accessible). */

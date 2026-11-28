@@ -1542,12 +1542,26 @@ function SortActivity({
           </button>
         </div>
       ) : (
-        <Feedback
-          points={activity.cards.map((card) => {
-            const ok = placed[card.id] === card.binId;
-            return `${ok ? "✓" : "→"} ${card.label} — ${card.explanation}`;
+        <div
+          className={`grid w-full gap-2.5 ${
+            activity.bins.length === 2 ? "sm:grid-cols-2" : "grid-cols-1"
+          }`}
+        >
+          {activity.bins.map((bin) => {
+            const cards = activity.cards.filter((card) => card.binId === bin.id);
+            if (cards.length === 0) return null;
+            return (
+              <Feedback
+                key={`retain-${bin.id}`}
+                title={`À retenir · ${bin.label}`}
+                points={cards.map((card) => {
+                  const ok = placed[card.id] === card.binId;
+                  return `${ok ? "✓" : "→"} ${card.label} — ${card.explanation}`;
+                })}
+              />
+            );
           })}
-        />
+        </div>
       )}
     </div>
   );
@@ -5640,6 +5654,7 @@ export default function ActivityPlayer({
         endRatio={videoEndRatio}
         mediaLabel={activity.mediaLabel}
         noteAfter={activity.noteAfter}
+        labelOverlays={activity.labelOverlays}
       />
     );
   }

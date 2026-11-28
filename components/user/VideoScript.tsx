@@ -38,6 +38,34 @@ function renderWithLexicon(text: string): ReactNode {
 /** Hauteur de repli mobile quand la vidéo n'est pas encore mesurée. */
 const SCRIPT_FALLBACK_MAX = "min(42dvh, 22rem)";
 
+export type VideoLabelOverlay = {
+  id: string;
+  text?: string;
+  lines?: string[];
+  start: number;
+  end: number;
+  placement: "bottom-right" | "bottom-center" | "center";
+};
+
+function overlayClass(placement: VideoLabelOverlay["placement"]): string {
+  if (placement === "bottom-right") {
+    // Bulle bas-droite opaque, assez haute pour 2 lignes incrustées.
+    return "bottom-[3.5%] right-[1.5%] min-w-[38%] rounded-2xl bg-black px-3 py-2.5 text-[10px] leading-[1.2] font-semibold text-white sm:text-[11px]";
+  }
+  if (placement === "bottom-center") {
+    // Barre bas-centre opaque et large (couvre le texte italique incrusté).
+    return "bottom-[2.5%] left-[4%] right-[4%] rounded-lg bg-[#3f372f] px-3 py-2.5 text-[11px] leading-none font-semibold italic text-white whitespace-nowrap sm:text-xs";
+  }
+  // Barre centrale opaque, une seule ligne (évite le retour à la ligne).
+  return "top-[66%] left-[4%] right-[4%] -translate-y-1/2 rounded-lg bg-black px-3 py-3.5 text-sm leading-none font-bold text-white whitespace-nowrap sm:text-[15px]";
+}
+
+function overlayLines(row: VideoLabelOverlay): string[] {
+  if (row.lines?.length) return row.lines.map((line) => line.trim()).filter(Boolean);
+  if (row.text?.trim()) return [row.text.trim()];
+  return [];
+}
+
 /** Vidéo verticale (9:16) à gauche + script synchronisé à droite (cadre fixe, texte qui défile). */
 export default function VideoScript({
   format,
@@ -51,6 +79,8 @@ export default function VideoScript({
   mediaLabel,
   /** Note sous la colonne vidéo uniquement (même largeur). */
   noteAfter,
+  /** Bandeaux synchronisés pour masquer/corriger un texte incrusté. */
+  labelOverlays = [],
 }: {
   format: string;
   duration?: string;
@@ -60,6 +90,7 @@ export default function VideoScript({
   endRatio?: number;
   mediaLabel?: string;
   noteAfter?: string;
+  labelOverlays?: VideoLabelOverlay[];
 }) {
   const [charIndex, setCharIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -68,6 +99,7 @@ export default function VideoScript({
   const [volume, setVolume] = useState(1);
   const [progress, setProgress] = useState(0);
   const [buffering, setBuffering] = useState(false);
+  const [activeOverlayIds, setActiveOverlayIds] = useState<string[]>([]);
   const [panelHeight, setPanelHeight] = useState<number | null>(null);
 
   const mediaColRef = useRef<HTMLDivElement>(null);
@@ -82,6 +114,9 @@ export default function VideoScript({
   const lastUiProgressRef = useRef(0);
   const onCompleteRef = useRef(onComplete);
   onCompleteRef.current = onComplete;
+  const labelOverlaysRef = useRef(labelOverlays);
+  labelOverlaysRef.current = labelOverlays;
+  const activeOverlayKeyRef = useRef("");
   const totalChars = script.length;
 
   const markComplete = () => {
@@ -122,6 +157,8 @@ export default function VideoScript({
     charIndexRef.current = 0;
     progressRef.current = 0;
     lastUiProgressRef.current = 0;
+    activeOverlayKeyRef.current = "";
+    setActiveOverlayIds([]);
     setCharIndex(0);
     setProgress(0);
     setEnded(false);
@@ -153,6 +190,19 @@ export default function VideoScript({
       applyProgress(video.currentTime / clipEnd);
       const isPlaying = !video.paused && !video.ended;
       setPlaying((prev) => (prev === isPlaying ? prev : isPlaying));
+
+      const overlays = labelOverlaysRef.current;
+      if (overlays.length > 0) {
+        const t = video.currentTime;
+        const nextIds = overlays
+          .filter((row) => t >= row.start && t <= row.end)
+          .map((row) => row.id);
+        const key = nextIds.join("|");
+        if (key !== activeOverlayKeyRef.current) {
+          activeOverlayKeyRef.current = key;
+          setActiveOverlayIds(nextIds);
+        }
+      }
     };
 
     const tick = (now: number) => {
@@ -347,6 +397,29 @@ export default function VideoScript({
                   {mediaLabel}
                 </span>
               ) : null}
+              {labelOverlays
+                .filter((row) => activeOverlayIds.includes(row.id))
+                .map((row) => {
+                  const lines = overlayLines(row);
+                  if (!lines.length) return null;
+                  return (
+                    <span
+                      key={row.id}
+                      className={`pointer-events-none absolute z-[5] text-center shadow-md ${overlayClass(row.placement)}`}
+                      aria-hidden
+                    >
+                      {lines.length === 1 ? (
+                        lines[0]
+                      ) : (
+                        <span className="flex flex-col items-center gap-0.5">
+                          {lines.map((line) => (
+                            <span key={line}>{line}</span>
+                          ))}
+                        </span>
+                      )}
+                    </span>
+                  );
+                })}
               {buffering ? (
                 <div
                   className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/35"

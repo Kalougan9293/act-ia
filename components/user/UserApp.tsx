@@ -11,7 +11,7 @@ import { useAuth } from "@/lib/auth/AuthProvider";
 import type { CompanyModuleContent } from "@/lib/admin/types";
 import { emptyCompanyModule } from "@/lib/admin/types";
 import { getStructure } from "@/lib/firebase/tenant-data";
-import { isWitnessDemoAccount } from "@/lib/formation/witness";
+import { isFullyUnlockedAccount, isWitnessDemoAccount } from "@/lib/formation/witness";
 
 export default function UserApp() {
   const router = useRouter();
@@ -88,6 +88,7 @@ export default function UserApp() {
 
   const firstName = session.name.trim().split(/\s+/)[0] ?? "";
   const witnessDemo = isWitnessDemoAccount(session.email);
+  const unlockAll = witnessDemo || isFullyUnlockedAccount(session.email);
 
   return (
     <div className="flex min-h-screen flex-col bg-slate-50 dark:bg-slate-950">
@@ -149,6 +150,7 @@ export default function UserApp() {
           companyName={companyName}
           companyModule={companyModule}
           witnessDemo={witnessDemo}
+          unlockAll={unlockAll}
         />
       </main>
       <FloatingLexiconFab />

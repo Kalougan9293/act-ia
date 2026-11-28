@@ -117,6 +117,8 @@ export default function FormationExperience({
   demoSeed,
   /** Compte témoin exclusif (ex. c@gmail.com) : cadenas ouverts, rien n'est validé en base. */
   witnessDemo = false,
+  /** Tous les blocs/chapitres accessibles (témoin ou compte débloqué). */
+  unlockAll = false,
 }: {
   uid: string;
   firstName: string;
@@ -127,9 +129,11 @@ export default function FormationExperience({
   demo?: boolean;
   demoSeed?: FormationProgress;
   witnessDemo?: boolean;
+  unlockAll?: boolean;
 }) {
   const companyVisible = Boolean(companyModule.visible);
   const sandbox = demo || witnessDemo;
+  const freeRoam = unlockAll || witnessDemo;
   const {
     ready,
     progress,
@@ -243,12 +247,13 @@ export default function FormationExperience({
         positioningCount={positioningRound.length}
         showWelcomePitch={!hideWelcomePitch}
         witnessDemo={witnessDemo}
+        unlockAll={freeRoam}
         onOpenPositioning={() => {
           if (!progress.introDone) markIntroDone();
           setScreen({ kind: "positioning" });
         }}
         onOpenBlock={(blockId) => {
-          if (!witnessDemo && !progress.positioningDone) return;
+          if (!freeRoam && !progress.positioningDone) return;
           if (!progress.introDone) markIntroDone();
           setScreen({ kind: "block", blockId });
         }}
@@ -334,7 +339,7 @@ export default function FormationExperience({
       <BlockScreen
         block={block}
         completed={progress.completedChapters}
-        unlockAll={witnessDemo}
+        unlockAll={freeRoam}
         lockedChapterIds={witnessDemo ? WITNESS_LOCKED_CHAPTER_IDS : undefined}
         hiddenChapterIds={witnessDemo ? WITNESS_HIDDEN_CHAPTER_IDS : undefined}
         onBack={() => setScreen({ kind: "intro" })}
@@ -663,6 +668,7 @@ function IntroScreen({
   positioningCount,
   showWelcomePitch,
   witnessDemo = false,
+  unlockAll = false,
   onOpenPositioning,
   onOpenBlock,
   onOpenCompany,
@@ -685,6 +691,7 @@ function IntroScreen({
   positioningCount: number;
   showWelcomePitch: boolean;
   witnessDemo?: boolean;
+  unlockAll?: boolean;
   onOpenPositioning: () => void;
   onOpenBlock: (blockId: string) => void;
   onOpenCompany: () => void;
@@ -699,7 +706,7 @@ function IntroScreen({
   );
   const quizState: "done" | "current" | "locked" = quizPassed
     ? "done"
-    : witnessDemo || (positioningDone && chaptersDone)
+    : unlockAll || witnessDemo || (positioningDone && chaptersDone)
       ? "current"
       : "locked";
   const companyState: "done" | "current" | "locked" = companyDone
@@ -832,7 +839,7 @@ function IntroScreen({
               block,
               completedChapters,
               positioningDone,
-              witnessDemo,
+              unlockAll,
             );
             return (
               <PathCard
@@ -872,7 +879,7 @@ function IntroScreen({
                 : "shadow-rose-500/20 hover:shadow-rose-500/35"
             } ${deniedId === "quiz" ? "block-deny shadow-red-500/40" : ""}`}
           >
-            {quizState === "current" && !witnessDemo ? (
+            {quizState === "current" && !witnessDemo && !unlockAll ? (
               <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl" aria-hidden>
                 <div className="border-orbit-rose" />
               </div>

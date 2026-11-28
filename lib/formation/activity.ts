@@ -33,6 +33,19 @@ export type Activity =
       mediaLabel?: string;
       /** Précision affichée sous la vidéo (ex. nuance juridique sans re-tournage). */
       noteAfter?: string;
+      /**
+       * Bandeaux synchronisés par-dessus la vidéo (masque un texte incrusté incorrect).
+       * `start` / `end` en secondes ; `placement` positionne le bandeau.
+       * `lines` : une ou plusieurs lignes (ex. bulle sur 2 lignes).
+       */
+      labelOverlays?: {
+        id: string;
+        text?: string;
+        lines?: string[];
+        start: number;
+        end: number;
+        placement: "bottom-right" | "bottom-center" | "center";
+      }[];
     }
   | ({ kind: "quiz"; questions: { prompt: string; choices: ActivityChoice[] }[] } & Brief)
   | {

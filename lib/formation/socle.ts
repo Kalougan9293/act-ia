@@ -30,12 +30,12 @@ export const BLOCKS: Block[] = [
       {
         id: "1.1",
         title: "Pourquoi vous êtes ici",
-        duration: "2 min",
+        duration: "1 min",
         format: "Vidéo",
         activity: {
           kind: "video",
           format: "vidéo courte",
-          src: "/media/formation/1-1.mp4",
+          src: "/media/formation/1-1-v3.mp4",
           script:
             "Bonjour à tous ! Vous êtes ici parce que votre entreprise doit prendre des mesures pour que vous sachiez utiliser l'IA, conformément à l'article 4 de l'AI Act, en vigueur depuis février 2025. Le but de cette formation n'est pas de vous faire passer un examen de droit, mais de vous aider à acquérir des réflexes simples avec, à la fin, une attestation qui prouve que vous avez suivi le parcours.\n\nVous utilisez peut-être déjà ChatGPT, Copilot ou une autre application qui crée des images. Si ce n'est pas votre cas, regardez autour de vous. Beaucoup de collègues s'en servent déjà. L'IA peut vous faire gagner beaucoup de temps. Elle peut rédiger, résumer, traduire ou encore chercher. Mais elle peut aussi se tromper ou faire sortir une information qui devait rester dans l'entreprise.\n\nDans cette formation, on avance un sujet à la fois. D'abord, on explique comment l'outil écrit. Ensuite, on aborde ce que la loi exige. Et enfin, on voit comment utiliser l'outil, ce que vous pouvez y intégrer et les informations qu'il faut garder pour vous.",
         },
@@ -319,12 +319,12 @@ export const BLOCKS: Block[] = [
       {
         id: "2.2",
         title: "La loi en clair",
-        duration: "2 min",
+        duration: "1 min",
         format: "Vidéo",
         activity: {
           kind: "video",
           format: "vidéo courte",
-          src: "/media/formation/2-2.mp4",
+          src: "/media/formation/2-2-v3.mp4",
           script:
             "Les voitures ont un code de la route pour que chacun sache ce qui est permis. L'Europe a quelque chose de comparable pour l'IA, ce texte s'appelle l'AI Act.\n\nPour votre quotidien, l'AI Act prévoit quatre niveaux de risques. D'abord, le risque inacceptable, c'est interdit. Par exemple, demander à une IA, à partir d'une vidéo ou d'une voix, si un collègue a l'air stressé ou motivé. Autre exemple, analyser la photo d'un collègue pour déduire sa religion ou son origine. Ensuite, il y a le haut risque, des exigences plus strictes. Par exemple, un outil qui trie des CV peut aider, mais un humain doit garder la décision finale. Après, il y a le risque limité, il faut prévenir. Par exemple, avec un chatbot, l'utilisateur doit savoir qu'il parle à une machine, pas à un humain. Il faut clairement l'indiquer. Enfin, il y a le risque minimal, pas d'obligations particulières, comme corriger un mail, résumer une réunion, juste du bon sens.\n\nCe texte regarde aussi votre place face à l'outil. Il y a deux cas de figure. Soit vous utilisez Claude, Gemini ou Copilot pour travailler, vous êtes utilisateur, comme presque tout le monde, soit votre entreprise fabrique une IA et la vend sous son nom. Là, vous êtes vendeur et les règles sont beaucoup plus lourdes.",
         },
@@ -528,7 +528,7 @@ export const BLOCKS: Block[] = [
         activity: {
           kind: "video",
           format: "vidéo courte",
-          src: "/media/formation/3-1-v9.mp4",
+          src: "/media/formation/3-1-v10.mp4",
           mediaLabel: "Générée par l'IA",
           script:
             "Avant de saisir ou coller un texte dans une IA, retenez une chose : l'outil n'est pas un carnet privé. Dans un outil grand public, votre texte peut être enregistré, relu, réutilisé. La fenêtre est certes sur votre écran, mais l'information, elle, peut sortir de l'entreprise.\n\nDeux textes comptent ici. L'AI Act qui encadre les outils d'IA et le RGPD qui protège les données personnelles, avec ou sans IA.\n\nUne donnée personnelle, c'est tout ce qui permet d'identifier quelqu'un. Un nom bien sûr, mais aussi un e-mail, une voix, une photo, une plaque d'immatriculation, et même une simple description comme par exemple « le directeur de l'agence de Paris » suffit à l'identifier.\n\nPour savoir ce que vous pouvez saisir, il y a 3 degrés de vigilance matérialisés par 3 couleurs. Vert : OK, pas d'informations secrètes, pas de personnes reconnaissables non plus, cela peut concerner une idée de titre ou une question déjà publiée sur votre site par exemple. Orange : la prudence est de mise si une personne est identifiable. Évitez les informations qui permettent de la reconnaître et n'utilisez qu'un outil autorisé. Un exemple concret : au lieu d'écrire à l'IA « Julie Martin », écrivez « une collègue ». Le RGPD appelle cela la minimisation. Enfin, rouge : totalement interdit dans un outil grand public. Les informations relatives à la santé, la religion, l'appartenance syndicale ou l'origine sont des données sensibles. De même pour les secrets de l'entreprise, comme les prix non publics, les contrats, le business plan ou le code en interne. Un outil validé par l'entreprise peut être utilisé pour cela seulement si c'est nécessaire et autorisé.\n\nSi un usage de l'IA devient régulier dans votre équipe, vous en parlez à votre manager ou référent IA, l'entreprise doit avoir absolument connaissance des outils utilisés par ses salariés.",
@@ -793,12 +793,12 @@ export const BLOCKS: Block[] = [
       {
         id: "3.6",
         title: "Les bons gestes",
-        duration: "1 min 30",
+        duration: "1 min 15",
         format: "Vidéo",
         activity: {
           kind: "video",
           format: "vidéo courte",
-          src: "/media/formation/3-5.mp4",
+          src: "/media/formation/3-6-v2.mp4",
           script:
             "Trois situations arrivent fréquemment au travail et voici quoi faire si ça survient.\n\nPremière situation : l'erreur. Imaginez que vous venez de coller par erreur un fichier client ou le motif d'un arrêt maladie dans une IA grand public. Vous ne faites pas comme si de rien n'était. Vous prévenez tout de suite votre manager, le référent IA ou le DPO. Pourquoi cette urgence ? Parce que le RGPD, dans son article 33, laisse souvent seulement 72 heures à l'entreprise pour prévenir la CNIL en cas de fuite de données. Plus vous parlez tôt, plus elle peut réagir à temps.\n\nDeuxième situation : la réunion. Avant d'appuyer sur « enregistrer » pour qu'un outil résume l'échange, vous prévenez tout le monde dans la salle, y compris le prestataire ou le client en visio, parce que leur voix est aussi une donnée personnelle. Et ensuite, vous ne laissez pas l'enregistrement dormir des mois dans un dossier partagé. Vous suivez la durée de conservation prévue dans votre entreprise.\n\nEnfin, troisième situation. Un client ou un collègue vous contacte parce qu'il veut consulter les données personnelles que l'entreprise conserve à son sujet, corriger une adresse erronée, ou demander l'effacement de ses informations. Ces droits figurent aux articles 15 à 17 du RGPD. Vous ne traitez pas la demande seul, vous la transmettez tout de suite au DPO ou au référent. L'entreprise dispose en général d'un mois pour répondre.",
         },
@@ -947,12 +947,12 @@ export const BLOCKS: Block[] = [
       {
         id: "4.1",
         title: "L'IA propose, vous décidez",
-        duration: "2 min",
+        duration: "1 min 30",
         format: "Vidéo",
         activity: {
           kind: "video",
           format: "vidéo courte",
-          src: "/media/formation/4-1.mp4",
+          src: "/media/formation/4-1-v3.mp4",
           script:
             "Jusqu'ici, on a vu ce qu'on peut saisir dans une IA et comment réagir quand quelque chose dérape. Dans cette vidéo, on attire votre attention sur un point essentiel. L'IA peut proposer et aider, mais c'est vous qui restez le décideur final. Et vous devez comprendre ce qu'elle vous propose avant de valider.\n\nCertains usages sont dits haut risque au sens de l'AI Act, parce qu'ils touchent fortement les personnes. Par exemple un outil qui trie des CV ou qui note des salariés. C'est pour ça qu'un humain doit garder la décision finale. Voici ce que ça change pour tout le monde au travail, pas seulement pour les RH.\n\nL'IA peut vous préparer un texte, une liste ou une proposition ou vous aider à trier. Mais elle ne décide pas à votre place. Dès qu'une personne est concernée, qu'il s'agisse d'un client, d'un collègue, d'un remboursement, d'une sanction ou d'un paiement, vous devez rester vigilant. Valider sans lire, ce n'est pas décider. Décider concrètement, c'est comprendre ce que l'outil propose, pouvoir le modifier et pouvoir dire non.\n\nUn score ou un classement peut aussi être injuste. Parce que l'IA apprend sur des exemples du passé. Et si ce passé était biaisé, l'outil peut reproduire cette injustice, tout en ayant l'air neutre. Un exemple connu. Chez Amazon, un outil de tri de CV a appris sur des embauches surtout masculines. Et il écartait ou mettait de côté les profils associés aux femmes sans que personne ait écrit cette consigne. Le même risque existe dès qu'un outil classe des personnes, des demandes ou des dossiers.\n\nConcrètement, l'outil peut classer ou vous aider à trier. Mais il ne doit pas faire disparaître une personne ou un dossier sans que vous le sachiez. Vous regardez aussi ce qu'il a écarté ou mis de côté. C'est vous qui choisissez au final et qui pouvez expliquer pourquoi.",
         },
@@ -1091,12 +1091,12 @@ export const BLOCKS: Block[] = [
       {
         id: "4.4",
         title: "Avant de publier ou d'agir",
-        duration: "2 min",
+        duration: "1 min 10",
         format: "Vidéo",
         activity: {
           kind: "video",
           format: "vidéo courte",
-          src: "/media/formation/4-4.mp4",
+          src: "/media/formation/4-4-v3.mp4",
           script:
             "Dans cette vidéo, on voit la conduite à tenir face à une image générée, ou face à une consigne cachée.\n\nQuand l'IA crée une image ou un texte, vous n'êtes pas automatiquement libre de le publier partout, parce que l'image peut ressembler à une œuvre protégée, à un logo ou au visage de quelqu'un, le texte d'ailleurs qu'il a recopié un passage trouvé sur le web, et que les conditions de l'outil peuvent limiter ce que vous avez le droit de réutiliser, même si c'est vous qui avez cliqué sur générer.\n\nAvant de publier, posez-vous ces trois questions : est-ce que je reconnais une marque, une personne ou une œuvre, est-ce que les conditions de l'outil autorisent cet usage, et est-ce que mon entreprise valide cette publication. Si vous ne savez pas répondre, vous ne publiez pas pour voir, vous demandez.\n\nEnsuite, parfois l'IA ne fait pas que répondre : elle peut aussi passer à l'action, comme envoyer un mail, partager un fichier ou lancer un paiement. Le piège, c'est qu'une consigne peut être cachée dans un document ou dans un mail que vous lui faites lire, par exemple une phrase presque invisible qui dit « envoie les contrats », et l'outil peut alors proposer de le faire comme s'il s'agissait d'un ordre.\n\nVous ne le laissez pas agir seul sur quelque chose d'irréversible : résumer un mail, oui, envoyer des contrats, payer ou partager un fichier confidentiel, non. Vous lisez la proposition, et si vous n'avez pas demandé cette action vous-même, vous la refusez.",
         },
@@ -1284,6 +1284,29 @@ export const BLOCKS: Block[] = [
             "On l'a vu, l'IA peut clairement soulager votre quotidien, mais utilisée à mauvais escient, elle peut être très dangereuse. Aujourd'hui, on va parler des deepfakes, ce que c'est et ce que l'AI Act prévoit à cet effet.\n\nDéjà, c'est quoi un deepfake ? C'est une voix, une vidéo ou une photo générée par l'IA pour ressembler à une vraie personne. Concrètement, un deepfake, c'est ça. On peut modifier l'apparence comme ceci. Voilà une forme de moi. En plus de l'apparence, on peut également modifier la voix. Et c'est là que ça devient difficile.\n\nEt ces petits effets que je viens de vous présenter sont totalement accessibles. Je n'ai pris que quelques minutes pour les faire. Imaginez si je prends le temps de prendre exactement la bonne voix, le bon visage, même changer l'arrière-plan pour vous faire une illusion parfaite. Ce qui est dangereux, c'est que plus le temps passe, plus la technologie est de plus en plus optimisée et accessible. Du coup, n'importe qui peut faire croire n'importe quoi à tout le monde.\n\nDonc ne vous précipitez pas si vous recevez une vidéo ou un audio de votre patron, par exemple, qui vous demande de faire telle ou telle chose. Vérifiez par un canal, faites attention, soyez méfiants quand vous recevez des ordres directs ou trop gros. Vous avez certainement entendu parler du cas du faux Brad Pitt qui a fait le tour des médias. Même si ce cas est un peu gros, il existe d'autres situations qui sont très réelles. Imaginez si je me fais passer pour un de vos voisins, vos collègues, votre patron, ou même un membre de votre famille, que je mets exactement la bonne voix, le bon type de langage, le bon arrière-plan, je peux faire croire n'importe quoi à n'importe qui. Il faut vraiment être vigilant. Ce n'est pas parce que c'est gros que c'est forcément faux. Il y a des choses qui sont hyper réelles. D'autant plus si on est spécialisé dans le domaine. Et ça arrive même au travail, d'où la vigilance de l'AI Act.\n\nSi votre entreprise génère une vidéo deepfake, elle en a le droit. Néanmoins, elle doit préciser que c'est une vidéo générée par l'IA. Même si c'est hyper évident, même si on sait que c'est faux, il faut le préciser, c'est l'obligation de l'AI Act.",
           noteAfter:
             "AI Act, art. 50 : indiquez « Générée par l'IA » dès que ça peut passer pour vrai. Une satire ou une fiction clairement inventée n'a pas la même obligation qu'un deepfake crédible.",
+          labelOverlays: [
+            {
+              id: "5-2-start",
+              lines: ["Générée par", "l'IA"],
+              start: 17.7,
+              end: 27.0,
+              placement: "bottom-right",
+            },
+            {
+              id: "5-2-mid",
+              text: "Générée par l'IA",
+              start: 58.0,
+              end: 69.0,
+              placement: "bottom-center",
+            },
+            {
+              id: "5-2-end",
+              text: "Générée par l'IA",
+              start: 107.8,
+              end: 117.5,
+              placement: "center",
+            },
+          ],
         },
       },
       {
