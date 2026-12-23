@@ -1,5 +1,6 @@
 import Link from "next/link";
 import BrandMark from "@/components/BrandMark";
+import PartnerMark from "@/components/landing/PartnerMark";
 
 const legal = [
   { label: "Mentions légales", href: "/mentions-legales" },
@@ -63,7 +64,8 @@ export default function Footer() {
             <LinkLine items={conformity} align="right" />
           </div>
         </div>
-        <div className="mt-3 text-center text-xs text-slate-500">
+        <PartnerMark />
+        <div className="mt-4 text-center text-xs text-slate-500">
           © {new Date().getFullYear()} LockinIA. Tous droits réservés.
         </div>
       </div>
